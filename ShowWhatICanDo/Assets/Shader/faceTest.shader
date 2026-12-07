@@ -26,6 +26,8 @@
         _FaceShadowRange("FaceShadow",Range(0,1)) = 0.7
         //SDF柔化光向前或后的过度
         _ShadowSideGain("ShadowSideGain",Range(0,1)) = 0.5
+        //SDF阴影颜色
+        _ShadowTint("ShadowTint",Color) = (0.45 , 0.5 , 0.65 , 1)
         //轴向
         _FaceForwardOS ("FaceForwardOS", Vector) = (0, 0, 1, 0)
         _FaceRightOS ("FaceRightOS", Vector) = (1, 0, 0, 0)
@@ -66,6 +68,7 @@
             float _TestTilt;
             float _TestLightFront;
             float _TestLightSide;
+            float4 _ShadowTint;
             CBUFFER_END
             
             struct appdata 
@@ -116,7 +119,7 @@
                 float lightFront = dot(lightDirOS,faceFwdWS);
                  
                 //判断光在左右
-                float lightSide = dot(lightDirOS,faceRightWS);
+                float lightSide = dot(lightDirOS,faceRightWS) * -1;
                 //镜像UV
                 float2 uv = i.uv;
                 uv.x = lerp(1 - i.uv.x, i.uv.x, step(0,lightSide));
@@ -130,11 +133,15 @@
                 float tilt = saturate(max(side01, back01)) * _FaceShadowRange;
                 //float shadow = step(sdf,tilt);
                 //shadow = max(shadow,step(lightFront,0));
-                float shadow = smoothstep(sdf ,sdf + _SDFSoft ,tilt );
+                //如果这里SDF阴影觉得不合适可以改为sdf-_SDFSoft,sdf
+                float shadow = smoothstep(sdf ,sdf + _SDFSoft , tilt );
                  
                 //合并颜色
                 float4 col = SAMPLE_TEXTURE2D(_Texture,sampler_Texture,i.uv);
-                float3 result = col.rgb * _Color.rgb * mainLight.color.rgb * (1 - shadow);
+                float3 litColor = col.rgb * _Color.rgb * mainLight.color.rgb;
+                float3 showColor = litColor * _ShadowTint;
+                
+                float3 result = lerp(showColor,litColor,(1 - shadow));
                 //加入高光
                 result += mainLight.color.rgb * specRampColor * specMask;
                 //加入边缘光
