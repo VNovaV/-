@@ -95,39 +95,57 @@
             }
             float4 frag(v2f i) : SV_TARGET
             {
-                 float3 faceFwdWS = _FaceForwardOS;
-                 float3 faceRightWS = _FaceRightOS;
+                float3 faceFwdWS = _FaceForwardOS;
+                float3 faceRightWS = _FaceRightOS;
                  
-                 Light mainLight = GetMainLight();
-                 float3 lightDirOS = TransformWorldToObjectDir(mainLight.direction);
+                Light mainLight = GetMainLight();
+                //获取视线方向
+                float3 viewDir = normalize(GetWorldSpaceViewDir(i.positionWS));
+                float3 lightDirOS = TransformWorldToObjectDir(mainLight.direction);
+                //计算halfway
+                float3 halfwayVectorWS = normalize(mainLight.direction + viewDir);
+                float specBase = pow(saturate(dot(normalize(i.normalWS),halfwayVectorWS)),_SpecPower);
+                float specMask = step(_SpecSize,specBase);
+                //边缘光
+                float rim = 1 - saturate(dot(normalize(i.normalWS), viewDir));
+                float rimMask = pow(rim, _RimPower);
+                //获取RampTex
+                float4 specRampColor = saturate(SAMPLE_TEXTURE2D(_SpecRampTex,sampler_SpecRampTex,float2 (specBase,0.5)));
 
-                 //这个要判断光线在前还是在后
-                 float lightFront = dot(lightDirOS,faceFwdWS);
+                //这个要判断光线在前还是在后
+                float lightFront = dot(lightDirOS,faceFwdWS);
                  
-                 //判断光在左右
-                 float lightSide = dot(lightDirOS,faceRightWS);
-                 //镜像UV
-                 float2 uv = i.uv;
-                 uv.x = lerp(1 - i.uv.x, i.uv.x, step(0,lightSide));
+                //判断光在左右
+                float lightSide = dot(lightDirOS,faceRightWS);
+                //镜像UV
+                float2 uv = i.uv;
+                uv.x = lerp(1 - i.uv.x, i.uv.x, step(0,lightSide));
 
-                 //平滑过度
-                 float side01 = saturate((lightSide * lightSide) * _ShadowSideGain);
-                 float back01 = saturate((0.15 - lightFront) / 0.65);
+                //平滑过度
+                float side01 = saturate((lightSide * lightSide) * _ShadowSideGain);
+                float back01 = saturate((0.15 - lightFront) / 0.65);
 
-                 float sdf = SAMPLE_TEXTURE2D(_SDFTex, sampler_SDFTex, uv).r;
-                 sdf = saturate((sdf - 0.2) / max(0.95 - 0.2, 1e-4));
-                 float tilt = saturate(max(side01, back01)) * _FaceShadowRange;
-                 //float shadow = step(sdf,tilt);
-                 //shadow = max(shadow,step(lightFront,0));
-                 float shadow = smoothstep(sdf ,sdf + _SDFSoft ,tilt );
+                float sdf = SAMPLE_TEXTURE2D(_SDFTex, sampler_SDFTex, uv).r;
+                sdf = saturate((sdf - 0.2) / max(0.95 - 0.2, 1e-4));
+                float tilt = saturate(max(side01, back01)) * _FaceShadowRange;
+                //float shadow = step(sdf,tilt);
+                //shadow = max(shadow,step(lightFront,0));
+                float shadow = smoothstep(sdf ,sdf + _SDFSoft ,tilt );
                  
+                //合并颜色
+                float4 col = SAMPLE_TEXTURE2D(_Texture,sampler_Texture,i.uv);
+                float3 result = col.rgb * _Color.rgb * mainLight.color.rgb * (1 - shadow);
+                //加入高光
+                result += mainLight.color.rgb * specRampColor * specMask;
+                //加入边缘光
+                result += _RimColor.rgb * rimMask;
 
-                 //return float4(TransformWorldToObjectDir(float3(0,0,1))*0.5 + 0.5,1);
-                 //return float4(i.uv,0,1);
-                 if(_TestTilt > 0.5) return float4(tilt.rrr,1);
-                 if(_TestLightFront > 0.5) return float4(lightFront.rrr,1);
-                 if(_TestLightSide > 0.5) return float4(lightSide.rrr,1);
-                 return float4(shadow.rrr,1);
+                //return float4(TransformWorldToObjectDir(float3(0,0,1))*0.5 + 0.5,1);
+                //return float4(i.uv,0,1);
+                if(_TestTilt > 0.5) return float4(tilt.rrr,1);
+                if(_TestLightFront > 0.5) return float4(lightFront.rrr,1);
+                if(_TestLightSide > 0.5) return float4(lightSide.rrr,1);
+                return float4(saturate(result),col.a);
             }
             /*
             float4 frag(v2f i) : SV_TARGET

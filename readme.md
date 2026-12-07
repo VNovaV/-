@@ -1,10 +1,15 @@
-**展示我能做到的事情**
+# 展示我能做到的事情
 
-*渲染篇章*
+## 渲染篇章
 
+## NPR Character Shader (Unity URP 14)
 
+二次元角色卡通渲染实现：描边、Ramp 明暗、卡通高光、边缘光、SDF 面部阴影。
 
-*LSF*
+- 技术栈：Unity 2022.3 / URP 14 / HLSL
+- 核心文件：Assets/Shader/thebase.shader（身体）、faceTest.shader（面部）
+
+##  *LSF*
 
 ~~~
 # 3D / 模型

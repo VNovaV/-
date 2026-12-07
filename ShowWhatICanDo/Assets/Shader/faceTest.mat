@@ -32,22 +32,22 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecRampTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 80ce0fc568bab2b49819e8de3e22fad4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 79069eba56a60134e9a206cfa89d5e2f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _FaceShadowRange: 0.7
     - _OutLineWidth: 0.005
-    - _RimPower: 16
+    - _RimPower: 5.8
     - _SDFSoft: 0.08
     - _ShadowSideGain: 1
-    - _SpecPower: 16
-    - _SpecSize: 0.5
+    - _SpecPower: 35.8
+    - _SpecSize: 0.383
     - _TestLightFront: 0
     - _TestLightSide: 0
     - _TestTilt: 0
