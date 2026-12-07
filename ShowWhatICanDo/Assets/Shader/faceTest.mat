@@ -44,7 +44,7 @@ Material:
     - _FaceShadowRange: 0.7
     - _OutLineWidth: 0.005
     - _RimPower: 5.8
-    - _SDFSoft: 0.08
+    - _SDFSoft: 0.2
     - _ShadowSideGain: 1
     - _SpecPower: 35.8
     - _SpecSize: 0.383
@@ -57,4 +57,5 @@ Material:
     - _FaceRightOS: {r: 1, g: 0, b: 0, a: 0}
     - _OutLineColor: {r: 0, g: 0, b: 0, a: 1}
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowTint: {r: 0.45, g: 0.5, b: 0.65, a: 1}
   m_BuildTextureStacks: []

@@ -30,7 +30,7 @@
         _ShadowTint("ShadowTint",Color) = (0.45 , 0.5 , 0.65 , 1)
         //轴向
         _FaceForwardOS ("FaceForwardOS", Vector) = (0, 0, 1, 0)
-        _FaceRightOS ("FaceRightOS", Vector) = (1, 0, 0, 0)
+        _FaceRightOS ("FaceRightOS", Vector) = (-1, 0, 0, 0)
     }
     SubShader
     {
@@ -119,7 +119,7 @@
                 float lightFront = dot(lightDirOS,faceFwdWS);
                  
                 //判断光在左右
-                float lightSide = dot(lightDirOS,faceRightWS) * -1;
+                float lightSide = dot(lightDirOS,faceRightWS);
                 //镜像UV
                 float2 uv = i.uv;
                 uv.x = lerp(1 - i.uv.x, i.uv.x, step(0,lightSide));
