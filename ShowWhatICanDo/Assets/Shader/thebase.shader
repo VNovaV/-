@@ -103,7 +103,7 @@
                 //贴图颜色和主颜色
                 float3 result = col.rgb * _Color.xyz;
                 //主光源颜色和半兰伯特光照强度
-                result = result * mainLight.color.rgb * rampColor;
+                result = result * mainLight.color.rgb * rampColor ;
                 //叠加高光
                 result = result + mainLight.color.rgb * specRampColor.rgb * specMask;
                 //叠加边缘光
