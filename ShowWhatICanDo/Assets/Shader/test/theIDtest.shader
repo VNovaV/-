@@ -66,12 +66,22 @@
                 o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w);
                 return o;
             }
+            float4 SelectByMaterialID(int materialID)
+            {
+                float4 option1 = float4(1,0,0,1);
+                float4 option2 = float4(0,1,0,1);
+                float4 option3 = float4(0,0,1,1); 
+                float4 option4 = float4(1,1,0,1); 
+                float4 option5 = float4(1,0,1,1);
+                return (materialID > 0 ? (materialID > 1 ? (materialID > 2 ? (materialID > 3 ? option5 : option4) : option3) : option2) : option1);
+            }
 
             float4 frag (v2f i) : SV_TARGET
             {
                 float4 TEXM = SAMPLE_TEXTURE2D(_M_Tex,sampler_M_Tex,i.uv);
                 float3 TEXN = UnpackNormal(SAMPLE_TEXTURE2D(_N_Tex,sampler_N_Tex,i.uv));
-                
+                float materialID = max( 0 , 4 - floor(TEXM.r * 5));
+
                 float3x3 TBN = CreateTangentToWorld(normalize(i.normalWS),
                                                     normalize(i.tangentWS.xyz),
                                                     i.tangentWS.w);
@@ -86,7 +96,7 @@
                 
                 if(_M>0.5)
                 {
-                    if(_MKeyword==0)return float4(TEXM.rrr,1);
+                    if(_MKeyword==0)return SelectByMaterialID(materialID);
                     if(_MKeyword==1)return float4(TEXM.ggg,1);
                     if(_MKeyword==2)return float4(TEXM.bbb,1);
                     if(_MKeyword==3)return float4(TEXM.aaa,1);

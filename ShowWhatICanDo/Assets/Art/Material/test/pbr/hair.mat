@@ -64,6 +64,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _M_Tex:
         m_Texture: {fileID: 2800000, guid: 8570ee5265b72c841be203b57e6a657b, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -77,7 +81,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NTex:
-        m_Texture: {fileID: 2800000, guid: fc07cdb4be7c22c448c5e7cfd3aee9fe, type: 3}
+        m_Texture: {fileID: 2800000, guid: de2ecdab97ca1d342a738b00debdb999, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _N_Tex:
@@ -105,7 +109,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture:
-        m_Texture: {fileID: 2800000, guid: a01c87ccf17cc0841996149fbc218f6c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9f71d1dff6b40d84e9e71ed5fac99e66, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -159,6 +163,7 @@ Material:
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecPower: 55.1
+    - _SpecRange: 0.2
     - _SpecSize: 1
     - _SpecularHighlights: 1
     - _SrcBlend: 1

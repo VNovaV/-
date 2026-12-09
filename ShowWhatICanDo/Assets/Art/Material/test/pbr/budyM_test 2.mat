@@ -21,12 +21,14 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: budyM_test 2
-  m_Shader: {fileID: 4800000, guid: f5bdf1f9104f068458b968c7001a8a33, type: 3}
+  m_Shader: {fileID: 4800000, guid: 66e8d07e7b564bf4f8216ad969a0447a, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
+  - _MKEYWORD_ID
   - _M_ON
+  - _NKEYWORD_NORMAL
   - _R_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -62,6 +64,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MTex:
+        m_Texture: {fileID: 2800000, guid: 1db8109df90ca9541b5ea636db9b4a04, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _M_Tex:
         m_Texture: {fileID: 2800000, guid: 1db8109df90ca9541b5ea636db9b4a04, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -74,8 +80,12 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _NTex:
+        m_Texture: {fileID: 2800000, guid: 09742b21edd01a24a8de2474cbd124a7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _N_Tex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 09742b21edd01a24a8de2474cbd124a7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -86,8 +96,20 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _RampTex:
+        m_Texture: {fileID: 2800000, guid: 5c4ae5a6d6272e649a89b194e63faf04, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecRampTex:
+        m_Texture: {fileID: 2800000, guid: a7684ab23686a7e4398ff924b1a4c043, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Texture:
+        m_Texture: {fileID: 2800000, guid: 25e6b0abcd1e1e54daffb7f09431f71c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -125,17 +147,24 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _M: 1
+    - _MKeyword: 0
     - _Metallic: 0
     - _N: 0
     - _NB: 0
+    - _NKeyword: 0
     - _NRG: 0
     - _OcclusionStrength: 1
+    - _OutLineWidth: 0.0041
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _R: 1
     - _ReceiveShadows: 1
+    - _RimPower: 128
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
+    - _SpecPower: 1
+    - _SpecRange: 0.2
+    - _SpecSize: 0.957
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
@@ -146,5 +175,7 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _OutLineColor: {r: 0.6320754, g: 0.43000457, b: 0.32498217, a: 1}
+    - _RimColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

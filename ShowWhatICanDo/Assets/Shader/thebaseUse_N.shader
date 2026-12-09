@@ -7,6 +7,8 @@
         _RampTex("RampTex",2D) = "white"{}
         //法线
         _NTex("NTex",2D) = "white"{}
+        //M图
+        _MTex("MTex",2D) = "white"{}
         //描边
         _OutLineColor("OutLineColor",Color) = (1,1,1,1)
         _OutLineWidth("OutLineWidth",Range(0,0.1)) = 0.02
@@ -14,6 +16,7 @@
         _SpecPower("SpecPower",Range(1,128)) = 16
         _SpecSize("SpecSize",Range(0,1)) = 0.5
         _SpecRampTex("SpecRampTex",2D) = "white"{}
+        _SpecRange("SpecRange",Range(0,1)) = 0.2
         //边缘光
         _RimColor("RimColor",Color) = (1,1,1,1)
         _RimPower("RimPower",Range(1,128)) = 16
@@ -37,10 +40,13 @@
             SAMPLER(sampler_SpecRampTex);
             TEXTURE2D(_NTex);
             SAMPLER(sampler_NTex);
+            TEXTURE2D(_MTex);
+            SAMPLER(sampler_MTex);
             CBUFFER_START(UnityPerMaterial)
             float4 _Color;
             float _SpecPower;
             float _SpecSize;
+            float _SpecRange;
             float4 _RimColor;
             float _RimPower;
             float4 _OutLineColor;
@@ -94,7 +100,8 @@
                 //计算高光强度
                 float specBase = pow(saturate(dot(normalize(normalWS), halfwayVector)), _SpecPower);
                 //梯度值分层高光强度
-                float specMask = step(_SpecSize, specBase);
+                float specMask = smoothstep(_SpecSize - _SpecRange,_SpecSize + _SpecRange, specBase);
+                
 
                 //边缘光强度（视线方向与法线方向的夹角越接近90，边缘光越强）
                 float rim = 1 - saturate(dot(normalize(normalWS), viewDir));

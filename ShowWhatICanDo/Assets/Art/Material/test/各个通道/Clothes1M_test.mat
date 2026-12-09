@@ -28,9 +28,9 @@ Material:
   m_InvalidKeywords:
   - _MKEYWORD_ID
   - _MKEYWORD_KEY0
+  - _M_ON
   - _NKEYWORD_LIGHTMASK
   - _NRG_ON
-  - _N_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -127,10 +127,10 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _M: 0
+    - _M: 1
     - _MKeyword: 0
     - _Metallic: 0
-    - _N: 1
+    - _N: 0
     - _NB: 0
     - _NKeyword: 1
     - _NRG: 1
