@@ -45,7 +45,7 @@
                 float4 vertex:POSITION;
                 float2 uv:TEXCOORD0;
                 float3 normal:NORMAL;
-                float3 tangent:TANGENT;
+                float4 tangentOS:TANGENT;
             };
             struct v2f
             {
@@ -53,7 +53,7 @@
                 float2 uv:TEXCOORD0;
                 float3 normalWS:TEXCOORD1;
                 float3 positionWS:TEXCOORD2;
-                float3 tangent:TEXCOORD3;
+                float4 tangentWS:TEXCOORD3;
             };
         
             v2f vert (appdata v)
@@ -63,7 +63,7 @@
                 o.positionWS = TransformObjectToWorld(v.vertex.xyz);
                 o.uv = v.uv;
                 o.normalWS = TransformObjectToWorldNormal(v.normal);
-                o.tangent = v.tangent;
+                o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w);
                 return o;
             }
 
@@ -71,7 +71,12 @@
             {
                 float4 TEXM = SAMPLE_TEXTURE2D(_M_Tex,sampler_M_Tex,i.uv);
                 float3 TEXN = UnpackNormal(SAMPLE_TEXTURE2D(_N_Tex,sampler_N_Tex,i.uv));
-               
+                
+                float3x3 TBN = CreateTangentToWorld(normalize(i.normalWS),
+                                                    normalize(i.tangentWS.xyz),
+                                                    i.tangentWS.w);
+                float3 normalWS = TransformTangentToWorld(TEXN,TBN,true);
+
                 //float2 xy = TEXN.ga * 2.0 - 1.0;
                 //float  z  = sqrt(saturate(1.0 - dot(xy, xy)));
                 //float3 n  = float3(xy, z);
@@ -90,7 +95,7 @@
                 {
                     //if(_NRG>0.5)return float4(n*0.5+0.5,1);
                     if(_NKeyword==0)return float4(TEXN*0.5+0.5, 1);
-                    
+                    if(_NKeyword == 1)return float4(normalWS,1);
                     //if(_NB>0.5)return float4(TEXN.aaa,1);
                 }
                 
