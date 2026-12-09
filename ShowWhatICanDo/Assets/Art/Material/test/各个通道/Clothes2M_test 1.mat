@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Clothes1M_test 1
+  m_Name: Clothes2M_test 1
   m_Shader: {fileID: 4800000, guid: f5bdf1f9104f068458b968c7001a8a33, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0

@@ -4,15 +4,11 @@
     {
         //开关
         [Toggle]_M("测试M贴图",Float) = 0
-            [Toggle]_R("测试材质ID",Float) = 0
-            [Toggle]_G("测试金属度",Float) = 0
-            [Toggle]_B("测试皮肤光滑度和头发高光遮罩",Float) = 0
-            [Toggle]_A("高光度",Float) = 0
+        [KeywordEnum(ID,Iron,Skin,Light,None)] _MKeyword("_MKeyword",Float) = 0
+
         [Toggle]_N("测试N贴图",Float) = 0
-            [Toggle]_NRG("法线在切线空间的切线和副切线的分量ID",Float) = 0
-            [Toggle]_NB("光照阈值偏移量",Float) = 0
-        
-        
+        [KeywordEnum(Normal,LightMask,none)] _NKeyword("_MKeyword",Float) = 0
+
         _Color ("Color", Color) = (1,1,1,1)
         _M_Tex ("M_Tex", 2D) = "white" {}
         _N_Tex("N_Tex",2D) = "white"{}
@@ -38,14 +34,10 @@
 
             CBUFFER_START(UnityPerMaterial)
             float4 _Color;
+            float _MKeyword;
+            float _NKeyword;
             float _M;
-                float _R;
-                float _G;
-                float _B;
-                float _A;
             float _N;
-                float _NRG;
-                float _NB;
             CBUFFER_END
 
             struct appdata 
@@ -53,6 +45,7 @@
                 float4 vertex:POSITION;
                 float2 uv:TEXCOORD0;
                 float3 normal:NORMAL;
+                float3 tangent:TANGENT;
             };
             struct v2f
             {
@@ -60,6 +53,7 @@
                 float2 uv:TEXCOORD0;
                 float3 normalWS:TEXCOORD1;
                 float3 positionWS:TEXCOORD2;
+                float3 tangent:TEXCOORD3;
             };
         
             v2f vert (appdata v)
@@ -68,26 +62,36 @@
                 o.pos = TransformObjectToHClip(v.vertex.xyz);
                 o.positionWS = TransformObjectToWorld(v.vertex.xyz);
                 o.uv = v.uv;
-                o.normalWS = TransformObjectToWorld(v.normal);
+                o.normalWS = TransformObjectToWorldNormal(v.normal);
+                o.tangent = v.tangent;
                 return o;
             }
 
             float4 frag (v2f i) : SV_TARGET
             {
-                float4 TEXM = saturate(SAMPLE_TEXTURE2D(_M_Tex,sampler_M_Tex,i.uv));
-                float4 TEXN = saturate(SAMPLE_TEXTURE2D(_N_Tex,sampler_N_Tex,i.uv));
+                float4 TEXM = SAMPLE_TEXTURE2D(_M_Tex,sampler_M_Tex,i.uv);
+                float3 TEXN = UnpackNormal(SAMPLE_TEXTURE2D(_N_Tex,sampler_N_Tex,i.uv));
+               
+                //float2 xy = TEXN.ga * 2.0 - 1.0;
+                //float  z  = sqrt(saturate(1.0 - dot(xy, xy)));
+                //float3 n  = float3(xy, z);
+                //float2 xy = TEXN.xy * 2.0 - 1.0;
+                //float  z  = sqrt(saturate(1.0 - dot(xy, xy)));
+                //float3 n  = float3(xy, z);
                 
                 if(_M>0.5)
                 {
-                    if(_R>0.5)return float4(TEXM.rrr,1);
-                    if(_G > 0.5)return float4(TEXM.ggg,1);
-                    if(_B>0.5)return float4(TEXM.bbb,1);
-                    if(_A>0.5)return float4(TEXM.aaa,1);
+                    if(_MKeyword==0)return float4(TEXM.rrr,1);
+                    if(_MKeyword==1)return float4(TEXM.ggg,1);
+                    if(_MKeyword==2)return float4(TEXM.bbb,1);
+                    if(_MKeyword==3)return float4(TEXM.aaa,1);
                 }
                 else if(_N>0.5)
                 {
-                    if(_NRG>0.5)return float4(TEXN.rg,dot(TEXN.r,TEXN.g),1);
-                    if(_NB>0.5)return float4(TEXN.bbb,1);
+                    //if(_NRG>0.5)return float4(n*0.5+0.5,1);
+                    if(_NKeyword==0)return float4(TEXN*0.5+0.5, 1);
+                    
+                    //if(_NB>0.5)return float4(TEXN.aaa,1);
                 }
                 
                 return float4(1,1,1,1);
