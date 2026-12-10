@@ -81,7 +81,8 @@
                 float4 TEXM = SAMPLE_TEXTURE2D(_M_Tex,sampler_M_Tex,i.uv);
                 float3 TEXN = UnpackNormal(SAMPLE_TEXTURE2D(_N_Tex,sampler_N_Tex,i.uv));
                 float materialID = max( 0 , 4 - floor(TEXM.r * 5));
-
+                float r = TEXM.r;
+                float materialID2 = (r>0.85) ? 1 :((r>0.5)? 0.5:0);
                 float3x3 TBN = CreateTangentToWorld(normalize(i.normalWS),
                                                     normalize(i.tangentWS.xyz),
                                                     i.tangentWS.w);
@@ -96,7 +97,8 @@
                 
                 if(_M>0.5)
                 {
-                    if(_MKeyword==0)return SelectByMaterialID(materialID);
+                    //if(_MKeyword==0)return float4(SelectByMaterialID(materialID));
+                    if(_MKeyword==0)return float4(materialID2.rrr,1);
                     if(_MKeyword==1)return float4(TEXM.ggg,1);
                     if(_MKeyword==2)return float4(TEXM.bbb,1);
                     if(_MKeyword==3)return float4(TEXM.aaa,1);

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5c4ae5a6d6272e649a89b194e63faf04
+guid: 54d1282fb608a254aa0b8381b09aa6e1
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -62,7 +62,7 @@ TextureImporter:
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
-  ignorePngGamma: 1
+  ignorePngGamma: 0
   applyGammaDecoding: 0
   swizzle: 50462976
   cookieLightType: 0
