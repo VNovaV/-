@@ -7,7 +7,7 @@
         [KeywordEnum(ID,Iron,Skin,Light,None)] _MKeyword("_MKeyword",Float) = 0
 
         [Toggle]_N("测试N贴图",Float) = 0
-        [KeywordEnum(Normal,LightMask,none)] _NKeyword("_MKeyword",Float) = 0
+        [KeywordEnum(Normal,LightMask,baseNormal,none)] _NKeyword("_MKeyword",Float) = 0
 
         _Color ("Color", Color) = (1,1,1,1)
         _M_Tex ("M_Tex", 2D) = "white" {}
@@ -108,6 +108,7 @@
                     //if(_NRG>0.5)return float4(n*0.5+0.5,1);
                     if(_NKeyword==0)return float4(TEXN*0.5+0.5, 1);
                     if(_NKeyword == 1)return float4(normalWS,1);
+                    if(_NKeyword == 2)return float4(i.normalWS,1);
                     //if(_NB>0.5)return float4(TEXN.aaa,1);
                 }
                 

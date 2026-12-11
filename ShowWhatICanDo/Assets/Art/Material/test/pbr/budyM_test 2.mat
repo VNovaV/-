@@ -26,6 +26,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
+  - _ISSKIN_ON
   - _MKEYWORD_ID
   - _M_ON
   - _NKEYWORD_NORMAL
@@ -97,7 +98,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RampTex:
-        m_Texture: {fileID: 2800000, guid: 5c4ae5a6d6272e649a89b194e63faf04, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0eb6382f0ee12e44889fafd386e9c40b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -158,6 +159,7 @@ Material:
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _R: 1
+    - _RampPower: 0.262
     - _ReceiveShadows: 1
     - _RimPower: 128
     - _Smoothness: 0.5
@@ -171,6 +173,7 @@ Material:
     - _Surface: 0
     - _WorkflowMode: 1
     - _ZWrite: 1
+    - _isSkin: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}

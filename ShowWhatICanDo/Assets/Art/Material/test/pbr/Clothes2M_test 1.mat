@@ -64,6 +64,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _M_Tex:
         m_Texture: {fileID: 2800000, guid: 8570ee5265b72c841be203b57e6a657b, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -93,7 +97,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RampTex:
-        m_Texture: {fileID: 2800000, guid: 5c4ae5a6d6272e649a89b194e63faf04, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0eb6382f0ee12e44889fafd386e9c40b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -154,11 +158,13 @@ Material:
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _R: 0
+    - _RampPower: 0.862
     - _ReceiveShadows: 1
     - _RimPower: 76.9
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecPower: 55.1
+    - _SpecRange: 0.2
     - _SpecSize: 1
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -166,6 +172,7 @@ Material:
     - _Surface: 0
     - _WorkflowMode: 1
     - _ZWrite: 1
+    - _isSkin: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}

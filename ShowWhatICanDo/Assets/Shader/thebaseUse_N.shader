@@ -2,9 +2,12 @@
 {
     Properties
     {
+        [Toggle]_isSkin("isSkin",float) = 0
         _Color("MainColor",Color) = (1,1,1,1)
         _Texture("Texture",2D) = "white"{}
+
         _RampTex("RampTex",2D) = "white"{}
+        _RampPower("RampPower",Range(0,1)) = 1
         //法线
         _NTex("NTex",2D) = "white"{}
         //M图
@@ -51,6 +54,8 @@
             float _RimPower;
             float4 _OutLineColor;
             float _OutLineWidth;
+            float _isSkin;
+            float _RampPower;
             CBUFFER_END
             
             struct appdata 
@@ -88,6 +93,11 @@
                 //获取视线方向
                 float3 viewDir = normalize(GetWorldSpaceViewDir(i.positionWS));
                 
+                //ID分层
+                float4 TEXM = SAMPLE_TEXTURE2D(_MTex,sampler_MTex,i.uv);
+                float r = TEXM.r;
+                float materialID =  (r>0.85) ? 1 :((r>0.5)? 0.33:0);
+
                 //TBN
                 float3 normalTS  = UnpackNormal(SAMPLE_TEXTURE2D(_NTex,sampler_NTex,i.uv));
                 float3x3 TBN = CreateTangentToWorld(normalize(i.normalWS),
@@ -98,7 +108,8 @@
                 //计算半程向量
                 float3 halfwayVector = normalize(mainLight.direction + viewDir);
                 //计算高光强度
-                float specBase = pow(saturate(dot(normalize(normalWS), halfwayVector)), _SpecPower);
+                float specBase = pow(saturate(dot(normalize(normalWS), halfwayVector)), (_SpecPower ));
+                specBase = specBase * materialID;
                 //梯度值分层高光强度
                 float specMask = smoothstep(_SpecSize - _SpecRange,_SpecSize + _SpecRange, specBase);
                 
@@ -114,10 +125,11 @@
                 float halfLambert = saturate(Dot*0.5+0.5);
                
                 //合成过程
-
-                float3 rampColor = SAMPLE_TEXTURE2D(_RampTex, sampler_RampTex, float2(halfLambert,0.5)).rgb;
-                
+                float3 rampColor;
+                rampColor = SAMPLE_TEXTURE2D(_RampTex, sampler_RampTex, float2(halfLambert,materialID)).rgb;
+                if(_isSkin>0)rampColor = SAMPLE_TEXTURE2D(_RampTex, sampler_RampTex, float2(halfLambert,0.66)).rgb;
                 float3 specRampColor = saturate(SAMPLE_TEXTURE2D(_SpecRampTex, sampler_SpecRampTex, float2(specBase,0.5)).rgb);
+                rampColor = pow( rampColor ,_RampPower);
 
                 float4 col = SAMPLE_TEXTURE2D(_Texture, sampler_Texture, i.uv);
                 //贴图颜色和主颜色
